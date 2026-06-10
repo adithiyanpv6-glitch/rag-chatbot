@@ -300,5 +300,6 @@ if __name__ == "__main__":
     # Start model download/load in background immediately
     threading.Thread(target=warmup, daemon=True).start()
 
-    print(">>> RAG Chatbot starting on http://localhost:5000")
-    app.run(debug=True, port=5000, use_reloader=False)
+    port = int(os.environ.get("PORT", 7860))
+    print(f">>> RAG Chatbot starting on http://localhost:{port}")
+    app.run(host="0.0.0.0", debug=True, port=port, use_reloader=False)
